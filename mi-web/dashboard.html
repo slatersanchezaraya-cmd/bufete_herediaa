@@ -1,0 +1,334 @@
+<!--
+  ============================================================
+  DASHBOARD DE SUSCRIPTORES — Clínica Dental
+  ------------------------------------------------------------
+  Qué hace:
+   - Lee la lista de suscriptores (desde un webhook GET de n8n)
+   - Te muestra total + tabla con buscador
+   - Escribís asunto + mensaje y le das "Enviar a todos"
+     (POST a un webhook de n8n que dispara Brevo)
+
+  Pa conectarlo de verdad, cambiá las 2 URLs en CONFIG.
+  Mientras estén en blanco, corre en MODO DEMO con datos falsos.
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Suscriptores</title>
+<style>
+  :root{
+    --bg:#0e1525; --surface:#161f33; --surface-2:#1d283f;
+    --border:#2a3654; --text:#eaf0fb; --muted:#94a3c4;
+    --accent:#10b9a0; --accent-2:#0d9488; --danger:#f87171;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+       background:var(--bg);color:var(--text);min-height:100vh}
+  a{color:var(--accent)}
+
+  /* Layout */
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  header.topbar{display:flex;align-items:center;justify-content:space-between;
+       gap:16px;margin-bottom:28px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem}
+  .brand .dot{width:30px;height:30px;border-radius:9px;
+       background:linear-gradient(135deg,var(--accent),var(--accent-2));
+       display:grid;place-items:center;font-size:1rem}
+  .demo-badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;
+       background:#3b2f12;color:#fbbf24;border:1px solid #5c4a1a;
+       padding:5px 10px;border-radius:999px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+       gap:14px;margin-bottom:26px}
+  .stat{background:var(--surface);border:1px solid var(--border);
+       border-radius:var(--radius);padding:18px 20px}
+  .stat .n{font-size:1.9rem;font-weight:800;line-height:1}
+  .stat .l{color:var(--muted);font-size:.82rem;margin-top:6px}
+
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+  @media (max-width:840px){.grid{grid-template-columns:1fr}}
+
+  .panel{background:var(--surface);border:1px solid var(--border);
+       border-radius:var(--radius);overflow:hidden}
+  .panel h2{margin:0;padding:18px 20px;font-size:1rem;font-weight:700;
+       border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .panel .body{padding:18px 20px}
+
+  /* Buscador + tabla */
+  .search{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
+       background:var(--surface-2);color:var(--text);font-size:.92rem;margin-bottom:14px}
+  .search:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .table-scroll{max-height:420px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{position:sticky;top:0;background:var(--surface-2);text-align:left;
+     padding:10px 12px;color:var(--muted);font-weight:600;font-size:.74rem;
+     text-transform:uppercase;letter-spacing:.04em}
+  td{padding:11px 12px;border-top:1px solid var(--border)}
+  td .em{color:var(--muted);font-size:.8rem}
+  .pill{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px}
+  .pill.ok{background:rgba(16,185,160,.15);color:var(--accent)}
+  .pill.off{background:rgba(248,113,113,.13);color:var(--danger)}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+
+  /* Compose */
+  label{display:block;font-size:.74rem;font-weight:600;text-transform:uppercase;
+        letter-spacing:.04em;color:var(--muted);margin:0 0 6px}
+  input.fld,textarea.fld{width:100%;padding:12px 14px;border-radius:10px;
+       border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+       font-size:.95rem;font-family:inherit;margin-bottom:16px}
+  input.fld:focus-visible,textarea.fld:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  textarea.fld{min-height:150px;resize:vertical;line-height:1.5}
+  .hint{font-size:.78rem;color:var(--muted);margin:-8px 0 16px}
+
+  .btn{width:100%;min-height:48px;border:0;border-radius:10px;cursor:pointer;
+       font-size:.98rem;font-weight:700;color:#06281f;
+       background:linear-gradient(135deg,var(--accent),var(--accent-2));
+       transition:transform .15s ease,opacity .15s ease}
+  .btn:hover:not(:disabled){transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn-ai{width:100%;min-height:46px;border:1px solid var(--accent);border-radius:10px;
+       cursor:pointer;font-size:.92rem;font-weight:700;color:var(--accent);
+       background:transparent;margin-bottom:14px;transition:background .15s ease}
+  .btn-ai:hover:not(:disabled){background:rgba(16,185,160,.1)}
+  .btn-ai:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn-ai:disabled{opacity:.5;cursor:not-allowed}
+  .ai-note{font-size:.78rem;color:var(--accent);margin:-6px 0 12px;min-height:1em}
+  .send-msg{margin-top:12px;font-size:.86rem;min-height:1.1em}
+  .send-msg.ok{color:var(--accent)}
+  .send-msg.err{color:var(--danger)}
+
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand"><span class="dot">🦷</span> Suscriptores · Clínica Dental</div>
+    <span class="demo-badge" id="demoBadge">MODO DEMO</span>
+  </header>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat"><div class="n" id="statTotal">—</div><div class="l">Suscriptores totales</div></div>
+    <div class="stat"><div class="n" id="statActive">—</div><div class="l">Activos</div></div>
+    <div class="stat"><div class="n" id="statMonth">—</div><div class="l">Nuevos este mes</div></div>
+  </section>
+
+  <div class="grid">
+
+    <!-- Lista -->
+    <section class="panel">
+      <h2>Lista de suscriptores <span id="listCount" class="em" style="color:var(--muted);font-weight:600;font-size:.78rem"></span></h2>
+      <div class="body">
+        <input class="search" id="search" type="text" placeholder="Buscar por nombre o correo…">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Fecha</th><th>Estado</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="emptyState" style="display:none">Sin suscriptores todavía.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enviar campaña -->
+    <section class="panel">
+      <h2>Enviar correo a todos</h2>
+      <div class="body">
+        <label for="subject">Asunto</label>
+        <input class="fld" id="subject" type="text" placeholder="Ej: 20% en limpieza dental este mes">
+
+        <label for="msg">Mensaje (borrador)</label>
+        <textarea class="fld" id="msg" placeholder="Escribí tu promo en bruto… la IA la pule."></textarea>
+        <button class="btn-ai" id="aiBtn" type="button">✨ Mejorar con IA</button>
+        <p class="ai-note" id="aiNote"></p>
+        <p class="hint">La IA mejora el texto y lo dejás listo para revisar. Se envía a los activos vía Brevo, con link de baja automático.</p>
+
+        <button class="btn" id="sendBtn" type="button">Enviar a todos</button>
+        <p class="send-msg" id="sendMsg" role="alert"></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(() => {
+  // ===================== CONFIG =====================
+  const CONFIG = {
+    LIST_URL: "",   // webhook GET de n8n que devuelve los suscriptores (JSON)
+    SEND_URL: "",   // webhook POST de n8n que dispara el envío en Brevo
+    AI_URL:   ""    // webhook POST de n8n que mejora el texto con IA (OpenAI GPT-4o)
+  };
+  // ==================================================
+
+  const $ = id => document.getElementById(id);
+  const DEMO = !CONFIG.LIST_URL || !CONFIG.SEND_URL;
+  let data = [];
+
+  // Datos de ejemplo pa modo demo
+  const MOCK = [
+    {nombre:"María Jiménez",  email:"maria.j@gmail.com",   fecha:"2026-06-14", estado:"activo"},
+    {nombre:"Carlos Mora",    email:"cmora@hotmail.com",   fecha:"2026-06-12", estado:"activo"},
+    {nombre:"Ana Vargas",     email:"ana.vargas@gmail.com",fecha:"2026-06-10", estado:"activo"},
+    {nombre:"Luis Rojas",     email:"luisr@outlook.com",   fecha:"2026-05-28", estado:"baja"},
+    {nombre:"Sofía Castro",   email:"sofiac@gmail.com",    fecha:"2026-06-15", estado:"activo"},
+    {nombre:"Diego Solano",   email:"dsolano@gmail.com",   fecha:"2026-05-19", estado:"activo"},
+  ];
+
+  function fmtDate(s){
+    try { return new Date(s).toLocaleDateString("es-CR",{day:"2-digit",month:"short",year:"numeric"}); }
+    catch { return s; }
+  }
+
+  function render(list){
+    const tbody = $("rows");
+    tbody.innerHTML = "";
+    if(!list.length){ $("emptyState").style.display="block"; }
+    else { $("emptyState").style.display="none"; }
+    list.forEach(s => {
+      const tr = document.createElement("tr");
+      const ok = (s.estado||"activo").toLowerCase()==="activo";
+      tr.innerHTML = `
+        <td>${s.nombre||"—"}</td>
+        <td class="em">${s.email||""}</td>
+        <td class="em">${fmtDate(s.fecha)}</td>
+        <td><span class="pill ${ok?"ok":"off"}">${ok?"Activo":"Baja"}</span></td>`;
+      tbody.appendChild(tr);
+    });
+    $("listCount").textContent = `(${list.length})`;
+  }
+
+  function refreshStats(){
+    const activos = data.filter(s => (s.estado||"activo").toLowerCase()==="activo");
+    const now = new Date();
+    const mes = data.filter(s => {
+      const d = new Date(s.fecha);
+      return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+    });
+    $("statTotal").textContent  = data.length;
+    $("statActive").textContent = activos.length;
+    $("statMonth").textContent  = mes.length;
+  }
+
+  async function loadSubscribers(){
+    if(DEMO){ data = MOCK; finishLoad(); return; }
+    $("demoBadge").style.display = "none";
+    try{
+      const res = await fetch(CONFIG.LIST_URL);
+      const json = await res.json();
+      // Acepta tanto un array directo como {data:[...]} o {suscriptores:[...]}
+      data = Array.isArray(json) ? json : (json.data || json.suscriptores || []);
+      finishLoad();
+    }catch(e){
+      console.error(e);
+      $("emptyState").textContent = "No se pudo cargar la lista. Revisá el webhook.";
+      $("emptyState").style.display = "block";
+    }
+  }
+
+  function finishLoad(){ render(data); refreshStats(); }
+
+  // Buscador
+  $("search").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase().trim();
+    render(data.filter(s =>
+      (s.nombre||"").toLowerCase().includes(q) || (s.email||"").toLowerCase().includes(q)));
+  });
+
+  // Mejorar con IA (mejora el borrador, NO envía — vos revisás antes)
+  $("aiBtn").addEventListener("click", async () => {
+    const subject = $("subject").value.trim();
+    const message = $("msg").value.trim();
+    const note = $("aiNote"); const btn = $("aiBtn");
+    if(!message){ note.textContent="Escribí primero un borrador para mejorar."; return; }
+
+    btn.disabled = true; const txt = btn.textContent; btn.textContent = "Mejorando…";
+    note.textContent = "";
+
+    if(DEMO || !CONFIG.AI_URL){
+      setTimeout(() => {
+        $("subject").value = subject || "✨ Una sonrisa más sana te espera";
+        $("msg").value =
+          "Hola 👋\n\n" + message +
+          "\n\nAgendá tu cita hoy y aprovechá esta promoción por tiempo limitado. " +
+          "En nuestra clínica cuidamos tu sonrisa con la mejor atención.\n\n¡Te esperamos!";
+        note.textContent = "✓ (Demo) Texto mejorado. Revisalo y editá antes de enviar.";
+        btn.disabled = false; btn.textContent = txt;
+      }, 1100);
+      return;
+    }
+
+    try{
+      const res = await fetch(CONFIG.AI_URL, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ asunto: subject, borrador: message })
+      });
+      const json = await res.json();
+      if(json.asunto) $("subject").value = json.asunto;
+      if(json.mensaje) $("msg").value = json.mensaje;
+      note.textContent = "✓ Texto mejorado con IA. Revisalo antes de enviar.";
+    }catch(e){
+      console.error(e);
+      note.textContent = "No se pudo mejorar el texto. Revisá el webhook de IA.";
+    }finally{
+      btn.disabled = false; btn.textContent = txt;
+    }
+  });
+
+  // Enviar campaña
+  $("sendBtn").addEventListener("click", async () => {
+    const subject = $("subject").value.trim();
+    const message = $("msg").value.trim();
+    const msgEl = $("sendMsg");
+    const btn = $("sendBtn");
+
+    if(!subject){ msgEl.textContent="Poné un asunto."; msgEl.className="send-msg err"; return; }
+    if(!message){ msgEl.textContent="Escribí el mensaje."; msgEl.className="send-msg err"; return; }
+
+    const activos = data.filter(s => (s.estado||"activo").toLowerCase()==="activo").length;
+    if(!confirm(`¿Enviar este correo a ${activos} suscriptores activos?`)) return;
+
+    btn.disabled = true; const txt = btn.textContent; btn.textContent = "Enviando…";
+    msgEl.textContent = ""; msgEl.className = "send-msg";
+
+    if(DEMO){
+      setTimeout(() => {
+        msgEl.textContent = `✓ (Demo) Se habría enviado a ${activos} suscriptores.`;
+        msgEl.className = "send-msg ok";
+        btn.disabled = false; btn.textContent = txt;
+        $("subject").value=""; $("msg").value="";
+      }, 1200);
+      return;
+    }
+
+    try{
+      const res = await fetch(CONFIG.SEND_URL, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ asunto: subject, mensaje: message })
+      });
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      msgEl.textContent = "✓ Campaña enviada correctamente.";
+      msgEl.className = "send-msg ok";
+      $("subject").value=""; $("msg").value="";
+    }catch(e){
+      console.error(e);
+      msgEl.textContent = "Falló el envío. Revisá el webhook de n8n.";
+      msgEl.className = "send-msg err";
+    }finally{
+      btn.disabled = false; btn.textContent = txt;
+    }
+  });
+
+  loadSubscribers();
+})();
+</script>
+</body>
+</html>

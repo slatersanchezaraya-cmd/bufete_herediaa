@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bufete Zárate & Asociados — Excelencia Legal en Costa Rica</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor">
+  <div class="cursor-dot" style="position:fixed"></div>
+  <div class="cursor-ring" style="position:fixed"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollProg" style="position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:9999;width:0;transition:width .1s"></div>
+
+<!-- INTRO SPLASH -->
+<div id="intro-splash">
+  <div class="splash-scales">⚖</div>
+  <div class="splash-logo">
+    Bufete Zárate
+    <em>& Asociados</em>
+  </div>
+  <div class="splash-tagline">Excelencia Legal · Costa Rica · Desde 2009</div>
+  <div class="splash-line"></div>
+  <div class="splash-bar"></div>
+</div>
+
+<!-- LEGAL BG -->
+<div class="legal-bg" id="legalBg"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo"><span class="scale-icon">⚖</span> Bufete Zárate & Asociados</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="resenas.html">Reseñas</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contacto.html'"><span>Consulta Gratuita</span></button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMobile()">Inicio</a>
+  <a href="nosotros.html" onclick="toggleMobile()">Nosotros</a>
+  <a href="servicios.html" onclick="toggleMobile()">Servicios</a>
+  <a href="resenas.html" onclick="toggleMobile()">Reseñas</a>
+  <a href="contacto.html" onclick="toggleMobile()">Contacto</a>
+  <a href="contacto.html" class="mob-cta" onclick="toggleMobile()">Consulta Gratuita →</a>
+</div>
+
+<!-- ══ HERO CINEMA ══ -->
+<!--
+  SISTEMA DE MEDIA
+  Modo actual: IMAGEN  (data-hero-type="image")
+
+  Para cambiar a VIDEO:
+    1. Cambiar atributo a data-hero-type="video"
+    2. Descomentar bloque <video> abajo
+    3. Comentar el bloque <img>
+    4. Colocar archivo en: img/hero-justicia.mp4
+-->
+<div class="hero hero-cinema" id="heroSection" data-hero-type="image">
+
+  <!-- CAPA DE MEDIA -->
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-media-inner">
+
+      <!-- IMAGEN (activa) -->
+      <img
+        src="img/hero-justicia.webp"
+        alt="Dama de la Justicia — Bufete Zárate &amp; Asociados"
+        class="hero-media-img"
+      >
+
+      <!--
+      VIDEO (inactivo) — descomentar para activar:
+      <video src="img/hero-justicia.mp4" autoplay muted loop playsinline class="hero-media-img"></video>
+      -->
+
+    </div>
+  </div>
+
+  <!-- Overlay cinematográfico -->
+  <div class="hero-overlay"></div>
+
+  <!-- Decoraciones -->
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-deco">⚖</div>
+
+  <!-- CONTENIDO -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Excelencia Legal en Costa Rica · Desde 2009
+    </div>
+    <h1 class="hero-stacked">
+      <span class="word">Experiencia.</span>
+      <span class="word">Protección.</span>
+      <span class="word">Resultados.</span>
+    </h1>
+    <p class="hero-desc">Derecho de Familia · Empresarial · Inmobiliario · Penal · Laboral · Migratorio.<br>Más de 15 años de confianza en Costa Rica.</p>
+    <div class="hero-btns">
+      <a href="contacto.html" class="btn-gold"><span>Agendar Consulta →</span></a>
+      <a href="servicios.html" class="btn-ghost">Nuestras Áreas</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num" id="stat1" data-target="15" data-suffix="+">0+</span>
+        <span class="hstat-label">Años de exp.</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num" id="stat2" data-target="1200" data-suffix="+">0+</span>
+        <span class="hstat-label">Casos resueltos</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num" id="stat3" data-target="98" data-suffix="%">0%</span>
+        <span class="hstat-label">Satisfacción</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><span>Desplázate para conocer más</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- ══ COUNTERS ══ -->
+<section class="section section-navy" style="padding:60px 5%;background:linear-gradient(rgba(13,27,42,.86),rgba(13,27,42,.86)),url('img/balanza-dorada.jpg') center/cover no-repeat">
+  <div class="counters-grid">
+    <div class="counter-card tilt-card reveal d1">
+      <div class="counter-icon">⚖</div>
+      <span class="counter-num"><span data-target="15" data-suffix="+">0</span></span>
+      <span class="counter-label">Años de experiencia</span>
+    </div>
+    <div class="counter-card tilt-card reveal d2">
+      <div class="counter-icon">📋</div>
+      <span class="counter-num"><span data-target="1200" data-suffix="+">0</span></span>
+      <span class="counter-label">Casos resueltos</span>
+    </div>
+    <div class="counter-card tilt-card reveal d3">
+      <div class="counter-icon">⭐</div>
+      <span class="counter-num"><span data-target="98" data-suffix="%">0</span></span>
+      <span class="counter-label">Clientes satisfechos</span>
+    </div>
+    <div class="counter-card tilt-card reveal d4">
+      <div class="counter-icon">🏛</div>
+      <span class="counter-num"><span data-target="9" data-suffix="">0</span></span>
+      <span class="counter-label">Áreas de práctica</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUÉ HACEMOS — HORIZONTAL CAROUSEL ══ -->
+<section id="qhCarousel" class="qhc-section">
+  <div class="qhc-sticky">
+    <div class="qhc-header">
+      <div class="section-head reveal" style="padding:0">
+        <span class="section-label" style="color:rgba(201,151,42,.7)">Nuestra práctica</span>
+        <h2 class="section-title light" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:0">¿Qué hacemos?</h2>
+      </div>
+    </div>
+    <div class="qhc-viewport">
+      <div id="qhTrack" class="qhc-track">
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/consulta-abogado.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">01</span>
+            <h3>Asesoría Legal</h3>
+            <p>Orientación personalizada, preventiva o estratégica para tomar decisiones seguras ajustadas a la ley costarricense.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/abogado-firma.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">02</span>
+            <h3>Documentos Jurídicos</h3>
+            <p>Contratos, testamentos, demandas y estatutos elaborados con plena validez y protección legal garantizada.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/mazo-tiempo.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">03</span>
+            <h3>Representación Legal</h3>
+            <p>Defensa firme de sus derechos en procesos civiles, penales, laborales y administrativos ante los tribunales.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/biblioteca-clasica.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">04</span>
+            <h3>Trámites y Gestión</h3>
+            <p>Permisos migratorios, registro de marcas, constitución de empresas y gestiones notariales con agilidad.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/balanza-libros.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">05</span>
+            <h3>Mediación y Arbitraje</h3>
+            <p>Resolución alternativa de conflictos con mediadores certificados. Resultados en menos tiempo y costo que el litigio.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/balanza-dorada.jpg')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">06</span>
+            <h3>Derecho Corporativo</h3>
+            <p>Constitución de sociedades, due diligence, fusiones y adquisiciones para empresas que operan en Costa Rica.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+        <div class="qhc-card">
+          <div class="qhc-img" style="background-image:url('img/dama-justicia.avif')"></div>
+          <div class="qhc-overlay">
+            <span class="qhc-num">07</span>
+            <h3>Notaría y Registral</h3>
+            <p>Escrituras públicas, autenticaciones, inscripción en el Registro Nacional y fe pública para todos sus documentos.</p>
+            <a href="contacto.html" class="qhc-link">Consultar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qhc-progress"><div id="qhFill" class="qhc-progress-fill"></div></div>
+    <div class="qhc-hint">Desplácese para explorar →</div>
+  </div>
+</section>
+
+<!-- ══ SERVICIOS LISTA ══ -->
+<section class="section section-cream">
+  <div class="svc-split">
+    <div class="svc-intro-text reveal-left">
+      <span class="section-label">Áreas de Práctica</span>
+      <h2 class="section-title dark" style="margin-bottom:.25rem">Soluciones <em>legales</em> integrales</h2>
+      <div class="gold-sep" style="margin:1rem 0 0"></div>
+      <p>Asesoría personalizada en las principales ramas del derecho costarricense. Cada caso, un equipo experto dedicado a sus intereses.</p>
+      <div style="margin-top:2rem">
+        <a href="servicios.html" class="btn-gold"><span>Ver todos los servicios →</span></a>
+      </div>
+    </div>
+    <div class="svc-rows reveal-right d2">
+      <a href="servicios.html" class="svc-row"><span class="svc-n">01</span><span class="svc-name">Derecho de Familia</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">02</span><span class="svc-name">Derecho Empresarial</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">03</span><span class="svc-name">Derecho Inmobiliario</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">04</span><span class="svc-name">Derecho Penal</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">05</span><span class="svc-name">Derecho Laboral</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">06</span><span class="svc-name">Derecho Migratorio</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">07</span><span class="svc-name">Derecho Administrativo</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">08</span><span class="svc-name">Notaría y Registral</span><span class="svc-arr">→</span></a>
+      <a href="servicios.html" class="svc-row"><span class="svc-n">09</span><span class="svc-name">Mediación y Arbitraje</span><span class="svc-arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="section section-navy">
+  <div class="section-head center reveal">
+    <span class="section-label">¿Por qué elegirnos?</span>
+    <h2 class="section-title light">Su tranquilidad, nuestro compromiso</h2>
+    <div class="gold-sep center"></div>
+  </div>
+  <div class="why-us-grid">
+    <div class="why-card reveal d1">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><polyline points="9 10 12 13 15 10"/></svg>
+      </div>
+      <h3>Consulta Gratuita</h3>
+      <p>Sin compromisos. Conózcanos antes de decidir.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <h3>Colegiados</h3>
+      <p>Todo el equipo inscrito y activo en el Colegio de Abogados de Costa Rica.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <h3>15+ Años</h3>
+      <p>Trayectoria sólida en el sistema jurídico costarricense.</p>
+    </div>
+    <div class="why-card reveal d4">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h3>Atención Directa</h3>
+      <p>Siempre habla con su abogado asignado, nunca con intermediarios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESEÑAS — ANIMATED CARD STACK ══ -->
+<section id="reviewsStackSection" class="rs-section" style="height:520vh">
+  <div class="rs-sticky">
+    <div class="section-head center reveal" style="padding:0 0 0 0;margin-bottom:2rem">
+      <span class="section-label">Reseñas de Clientes</span>
+      <h2 class="section-title light">Lo que dicen quienes nos eligen</h2>
+      <div class="gold-sep center"></div>
+    </div>
+    <div id="rsStack" class="rs-stack">
+      <div class="rs-card rs-card-ember" data-rs-idx="0">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Penal</span><p class="rs-quote">"Un proceso penal muy difícil terminó en sobreseimiento gracias a la estrategia brillante del Lic. Diego Rojas. El mejor defensor de mi vida."</p></div>
+        <div class="rs-author"><div class="rs-av">AS</div><div><div class="rs-name">Andrés Solís</div><div class="rs-prof">Cliente, San José</div></div></div>
+      </div>
+      <div class="rs-card rs-card-slate" data-rs-idx="1">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Corporativo</span><p class="rs-quote">"Nuestra empresa confía en el Bufete Zárate para todos los asuntos corporativos. Su equipo nos mantiene siempre protegidos legalmente."</p></div>
+        <div class="rs-author"><div class="rs-av">TC</div><div><div class="rs-name">TechCorp CR</div><div class="rs-prof">Empresa, Zona Franca</div></div></div>
+      </div>
+      <div class="rs-card rs-card-navy" data-rs-idx="2">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho de Familia</span><p class="rs-quote">"La adopción de nuestra hija fue un proceso largo y emocionante. La Licda. Andrea nos guió con paciencia en cada etapa del proceso."</p></div>
+        <div class="rs-author"><div class="rs-av">PG</div><div><div class="rs-name">Patricia González</div><div class="rs-prof">Familia, Heredia</div></div></div>
+      </div>
+      <div class="rs-card rs-card-ember" data-rs-idx="3">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Laboral</span><p class="rs-quote">"Me despidieron sin causa justa. El Lic. Zárate negoció mi liquidación completa más una indemnización adicional. Excelente resultado."</p></div>
+        <div class="rs-author"><div class="rs-av">JP</div><div><div class="rs-name">José Pérez</div><div class="rs-prof">Trabajador, Cartago</div></div></div>
+      </div>
+      <div class="rs-card rs-card-slate" data-rs-idx="4">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Migratorio</span><p class="rs-quote">"Mi caso migratorio parecía sin solución. Lo resolvieron en tiempo récord. Totalmente recomendado para extranjeros en Costa Rica."</p></div>
+        <div class="rs-author"><div class="rs-av">MH</div><div><div class="rs-name">María Hernández</div><div class="rs-prof">Residente, Guanacaste</div></div></div>
+      </div>
+      <div class="rs-card rs-card-navy" data-rs-idx="5">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Inmobiliario</span><p class="rs-quote">"Para la compra de mi casa todo fue perfecto. Revisaron cada documento y me protegieron de problemas que ni imaginaba."</p></div>
+        <div class="rs-author"><div class="rs-av">RA</div><div><div class="rs-name">Roberto Acuña</div><div class="rs-prof">Ingeniero, Alajuela</div></div></div>
+      </div>
+      <div class="rs-card rs-card-ember" data-rs-idx="6">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho de Familia</span><p class="rs-quote">"En el proceso de divorcio, me guiaron con humanidad y eficiencia. Sentí que realmente se preocupaban por mi bienestar y el de mis hijos."</p></div>
+        <div class="rs-author"><div class="rs-av">LV</div><div><div class="rs-name">Laura Vargas</div><div class="rs-prof">Docente, Heredia</div></div></div>
+      </div>
+      <div class="rs-card rs-card-slate" data-rs-idx="7">
+        <div><div class="rs-stars">★★★★★</div><span class="rs-area">Derecho Empresarial</span><p class="rs-quote">"Gracias al Bufete Zárate logramos resolver un conflicto empresarial que parecía imposible. Su profesionalismo fue excepcional."</p></div>
+        <div class="rs-author"><div class="rs-av">CM</div><div><div class="rs-name">Carlos Montero</div><div class="rs-prof">Empresario, San José</div></div></div>
+      </div>
+      <div id="rsCounter" class="rs-counter">1 / 8</div>
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="reveal">
+      <a href="resenas.html" class="btn-gold"><span>Ver todas las reseñas →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="section section-navy" style="text-align:center;background:linear-gradient(rgba(13,27,42,.76),rgba(13,27,42,.76)),url('img/dama-justicia.avif') center/cover no-repeat">
+  <div class="reveal">
+    <span class="section-label">¿Listo para comenzar?</span>
+    <h2 class="section-title light" style="max-width:500px;margin:0 auto 1.5rem">Su primera consulta es completamente gratuita</h2>
+    <div class="gold-sep center"></div>
+    <p style="color:rgba(255,255,255,.6);max-width:440px;margin:0 auto 2.5rem;line-height:1.85;font-weight:300">Contáctenos hoy y descubra cómo podemos proteger sus derechos con la experiencia que merece.</p>
+    <a href="contacto.html" class="btn-gold"><span>Agendar Consulta Gratuita →</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="f-logo">⚖ Bufete Zárate & Asociados</span>
+      <p>Servicios legales profesionales con más de 15 años de experiencia en Costa Rica. Comprometidos con la excelencia y la justicia.</p>
+      <div class="f-row"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.9 16z"/></svg> 2356 0623</div>
+      <div class="f-row"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> info@bufetezarate.com</div>
+      <div class="f-row"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Heredia, Barva, Jardines de Santa Lucía 40209</div>
+      <div class="f-row"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Lun–Vie: 8:00 AM – 5:30 PM</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="resenas.html">Reseñas</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul><li><a href="#">Política de privacidad</a></li><li><a href="#">Términos de servicio</a></li><li><a href="#">Aviso legal</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Bufete Zárate & Asociados. Todos los derechos reservados.</span>
+    <span>Hecho con ❤ en Costa Rica</span>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-btns">
+  <div class="float-btn wa" onclick="window.open('https://wa.me/50688888888?text=Hola%2C%20quisiera%20información%20sobre%20sus%20servicios%20legales','_blank')">
+    <span class="tip">WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+  <div class="float-btn ph" onclick="window.location='tel:+50623560623'">
+    <span class="tip">2356-0623</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#c9972a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </div>
+  <div class="float-btn ct" onclick="toggleChat()">
+    <span class="tip">Consulta IA</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+</div>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="chat-av">Z</div>
+    <div><h4><span class="online"></span>Asistente Legal</h4><p>Bufete Zárate & Asociados · En línea</p></div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="cmsg bot">¡Hola! 👋 Soy el asistente del Bufete Zárate. ¿En qué área legal puedo orientarle hoy?</div>
+  </div>
+  <div class="chat-irow">
+    <input id="chatInput" type="text" placeholder="Escriba su consulta..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

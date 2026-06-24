@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros — Bufete Zárate & Asociados</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+/* ══ EXTRAS NOSOTROS ══ */
+
+/* Texto animado letra a letra */
+.animate-chars .char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(30px) rotateX(-60deg);
+  transition:opacity .5s ease, transform .5s ease;
+  transform-origin:bottom center;
+}
+.animate-chars.visible .char{
+  opacity:1;
+  transform:translateY(0) rotateX(0);
+}
+
+/* Línea de tiempo */
+.timeline{position:relative;padding:0;max-width:800px;margin:0 auto}
+.timeline::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;
+  width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,var(--gold),var(--gold),transparent);
+}
+.tl-item{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0;margin-bottom:3.5rem;position:relative}
+.tl-item:last-child{margin-bottom:0}
+.tl-content{padding:1.5rem 2rem;background:var(--white);border-radius:var(--r);border:1px solid rgba(0,0,0,.06);transition:all .4s;position:relative}
+.tl-content:hover{box-shadow:0 20px 50px rgba(0,0,0,.12);transform:translateY(-4px)}
+.tl-left{text-align:right}
+.tl-right{text-align:left}
+.tl-dot{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);font-family:'Cormorant Garamond',serif;
+  font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin:0 auto;z-index:2;position:relative;
+  box-shadow:0 0 0 6px rgba(201,151,42,.15),0 0 0 12px rgba(201,151,42,.05);
+  transition:all .3s;
+}
+.tl-item:hover .tl-dot{box-shadow:0 0 0 8px rgba(201,151,42,.25),0 0 0 16px rgba(201,151,42,.1);transform:scale(1.1)}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold);display:block;margin-bottom:.3rem}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--navy);font-weight:700;margin-bottom:.5rem}
+.tl-desc{color:var(--txtm);font-size:.84rem;line-height:1.7;font-weight:300}
+.tl-icon{font-size:1.5rem;margin-bottom:.5rem;display:block}
+/* Alternado: derecha en pares impares */
+.tl-item.right .tl-content:first-child{order:3}
+.tl-item.right .tl-dot{order:2}
+.tl-item.right .tl-empty{order:1}
+.tl-empty{display:block}
+
+/* Reveal variants */
+.reveal-left-slow{opacity:0;transform:translateX(-60px);transition:opacity 1s ease,transform 1s ease}
+.reveal-left-slow.visible{opacity:1;transform:translateX(0)}
+.reveal-right-slow{opacity:0;transform:translateX(60px);transition:opacity 1s ease,transform 1s ease}
+.reveal-right-slow.visible{opacity:1;transform:translateX(0)}
+.reveal-up-stagger .word-reveal{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.reveal-up-stagger.visible .word-reveal{
+  opacity:1;transform:translateY(0);
+}
+
+/* Sección Reconocimientos */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem}
+.cert-card{
+  background:var(--navy);border:1px solid rgba(201,151,42,.15);
+  border-radius:var(--r);padding:2rem 1.5rem;text-align:center;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.cert-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.cert-card:hover::before{transform:scaleX(1)}
+.cert-card:hover{transform:translateY(-6px);border-color:rgba(201,151,42,.35);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.cert-icon{font-size:2.8rem;margin-bottom:1rem;display:block;filter:grayscale(0.2)}
+.cert-card h4{color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;margin-bottom:.4rem}
+.cert-card p{color:rgba(255,255,255,.45);font-size:.78rem;line-height:1.55}
+
+/* Sección Valores expandida */
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem}
+.value-card{
+  background:var(--cream);border-radius:var(--r);padding:1.75rem;
+  border-left:3px solid var(--gold);transition:all .35s;
+  position:relative;overflow:hidden;
+}
+.value-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,151,42,.06),transparent);
+  opacity:0;transition:opacity .35s;
+}
+.value-card:hover::after{opacity:1}
+.value-card:hover{transform:translateX(6px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.value-num{
+  font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;
+  color:rgba(201,151,42,.12);position:absolute;top:.5rem;right:1rem;line-height:1;
+}
+.value-card h4{color:var(--navy);font-size:.95rem;font-weight:700;margin-bottom:.5rem;position:relative}
+.value-card p{color:var(--txtm);font-size:.84rem;line-height:1.7;font-weight:300;position:relative}
+
+/* Team cards mejoradas */
+.team-grid-v2{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.team-card-v2{
+  background:var(--white);border-radius:var(--r);overflow:hidden;
+  border:1px solid rgba(0,0,0,.06);transition:all .4s;
+  position:relative;group:true;
+}
+.team-card-v2:hover{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,.15)}
+.team-photo-v2{
+  width:100%;height:220px;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy3) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.team-photo-v2::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,151,42,.08),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.team-card-v2:hover .team-photo-v2::before{opacity:1}
+.team-initials-v2{
+  font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;
+  color:rgba(201,151,42,.18);z-index:1;transition:all .4s;
+}
+.team-card-v2:hover .team-initials-v2{color:rgba(201,151,42,.32);transform:scale(1.08)}
+.team-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(0deg,rgba(13,27,42,.95) 0%,transparent 100%);
+  padding:1.25rem 1.25rem .75rem;
+  transform:translateY(100%);transition:transform .4s cubic-bezier(.4,.2,.2,1);
+}
+.team-card-v2:hover .team-overlay{transform:translateY(0)}
+.team-overlay p{color:rgba(255,255,255,.8);font-size:.8rem;line-height:1.6;margin:0}
+.team-bar-v2{
+  height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s .1s;
+}
+.team-card-v2:hover .team-bar-v2{transform:scaleX(1)}
+.team-body-v2{padding:1.25rem 1.5rem}
+.team-body-v2 h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--navy);font-weight:600;margin-bottom:.25rem}
+.team-body-v2 .role-v2{color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.6rem}
+.team-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.team-tag{background:rgba(201,151,42,.1);color:var(--gold);font-size:.68rem;font-weight:600;padding:.25rem .6rem;border-radius:20px;letter-spacing:.5px}
+.team-colegiado{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.7rem;color:var(--txtm);margin-top:.6rem;font-weight:500;
+}
+.team-colegiado::before{content:'✓';color:#16a34a;font-weight:700}
+
+/* Frase quote hero */
+.quote-section{
+  background:var(--navy);padding:80px 5%;text-align:center;
+  position:relative;overflow:hidden;
+}
+.quote-section::before{
+  content:'"';
+  font-family:'Cormorant Garamond',serif;font-size:25rem;font-weight:700;
+  color:rgba(201,151,42,.04);position:absolute;top:-6rem;left:5%;line-height:1;
+  pointer-events:none;
+}
+.big-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,3vw,2.4rem);
+  color:var(--white);font-style:italic;font-weight:400;
+  max-width:760px;margin:0 auto 1.5rem;line-height:1.55;
+  position:relative;z-index:1;
+}
+.big-quote em{color:var(--gold)}
+.quote-author{color:rgba(255,255,255,.45);font-size:.82rem;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
+
+/* Mapa presencia */
+.presence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.presence-card{
+  border:1px solid rgba(0,0,0,.06);border-radius:var(--r);padding:1.75rem;
+  background:var(--white);text-align:center;transition:all .3s;
+}
+.presence-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.1);transform:translateY(-4px)}
+.presence-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
+.presence-card h4{font-family:'Cormorant Garamond',serif;color:var(--navy);font-size:1.05rem;margin-bottom:.4rem;font-weight:600}
+.presence-card p{color:var(--txtm);font-size:.83rem;line-height:1.6;font-weight:300}
+
+/* Glowing line separator */
+.glow-sep{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,151,42,.4),transparent);
+  margin:0;border:none;
+}
+
+/* Scroll progress en pillar cards */
+.pillar-grid-v2{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.pillar-v2{
+  border-radius:var(--r);padding:2.5rem 2rem;text-align:center;
+  border:1px solid rgba(0,0,0,.06);background:var(--white);
+  position:relative;overflow:hidden;transition:all .4s;
+}
+.pillar-v2::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.pillar-v2:hover::before{transform:scaleX(1)}
+.pillar-v2:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.pillar-num{
+  font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;
+  color:rgba(201,151,42,.08);position:absolute;top:1rem;right:1.5rem;line-height:1;
+}
+.pillar-v2 .pillar-icon-v2{font-size:2.8rem;margin-bottom:1rem;display:block;transition:transform .4s}
+.pillar-v2:hover .pillar-icon-v2{transform:scale(1.15) rotate(5deg)}
+.pillar-v2 h3{font-family:'Cormorant Garamond',serif;color:var(--navy);font-size:1.2rem;font-weight:600;margin-bottom:.8rem}
+.pillar-v2 p{color:var(--txtm);font-size:.88rem;line-height:1.8;font-weight:300;position:relative}
+
+@media(max-width:1024px){
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+  .timeline::before{left:2rem}
+  .tl-item{grid-template-columns:40px 1fr}
+  .tl-empty{display:none}
+  .tl-dot{order:1!important}
+  .tl-content{order:2!important;text-align:left!important}
+  .tl-item.right .tl-content{order:2!important}
+  .tl-item.right .tl-dot{order:1!important}
+  .values-grid{grid-template-columns:1fr}
+  .team-grid-v2{grid-template-columns:repeat(2,1fr)}
+  .presence-grid{grid-template-columns:1fr 1fr}
+  .pillar-grid-v2{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .team-grid-v2{grid-template-columns:1fr}
+  .presence-grid{grid-template-columns:1fr}
+  .quote-section::before{font-size:12rem;top:-2rem}
+}
+@media(max-width:500px){
+  .cert-grid{grid-template-columns:1fr}
+}
+
+/* ══ PARTICLES ══ */
+.has-particles{position:relative;overflow:hidden}
+.has-particles>*:not(.pcanvas){position:relative;z-index:1}
+.pcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ══ TEAM PROFILE PANEL ══ */
+#teamProfilePanel{max-height:0;overflow:hidden;opacity:0;transition:max-height .8s cubic-bezier(.4,0,.2,1),opacity .5s .08s}
+#teamProfilePanel.tp-open{max-height:520px;opacity:1}
+.tp-inner{display:grid;grid-template-columns:210px 1fr;gap:3.5rem;align-items:start;padding:3.5rem 5%;background:linear-gradient(135deg,#0a1420 0%,#0d1b2a 100%);border-top:2px solid var(--gold);position:relative}
+.tp-close{position:absolute;top:1.25rem;right:2rem;background:none;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4);font-size:.7rem;cursor:pointer;padding:.38rem .85rem;border-radius:6px;letter-spacing:.08em;transition:all .2s}
+.tp-close:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.tp-photo{width:200px;height:260px;border-radius:18px;background-size:cover;background-position:center top;position:relative;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.5);animation:tpZoom .55s cubic-bezier(.34,1.56,.64,1) both;flex-shrink:0}
+.tp-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,.7) 0%,transparent 55%)}
+.tp-photo-fallback{position:absolute;bottom:1rem;left:1rem;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold);z-index:1;line-height:1}
+@keyframes tpZoom{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+.tp-role-label{color:var(--gold);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:.5rem}
+.tp-name{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;font-weight:700;margin-bottom:.75rem;letter-spacing:-.02em}
+.tp-sep{width:36px;height:2px;background:var(--gold);margin-bottom:1rem}
+.tp-bio{color:rgba(255,255,255,.58);font-size:.9rem;line-height:1.84;font-weight:300;margin-bottom:1rem;max-width:560px}
+.tp-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.65rem}
+.tp-tag{background:rgba(201,151,42,.12);color:var(--gold);font-size:.67rem;font-weight:600;padding:.25rem .65rem;border-radius:20px;letter-spacing:.04em}
+.tp-colegiado{color:rgba(255,255,255,.32);font-size:.74rem;margin-top:.15rem}
+.tp-colegiado::before{content:'✓ ';color:#4ade80;font-weight:700}
+@media(max-width:768px){.tp-inner{grid-template-columns:1fr;gap:1.5rem}.tp-photo{width:100%;height:180px}#teamProfilePanel.tp-open{max-height:780px}}
+</style>
+<body>
+
+<div class="cursor"><div class="cursor-dot" style="position:fixed"></div><div class="cursor-ring" style="position:fixed"></div></div>
+<div id="scrollProg" style="position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:9999;width:0;transition:width .1s"></div>
+<div class="legal-bg" id="legalBg"></div>
+
+<nav id="navbar">
+  <div class="nav-logo"><span class="scale-icon">⚖</span> Bufete Zárate & Asociados</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="resenas.html">Reseñas</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="location.href='contacto.html'"><span>Consulta Gratuita</span></button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMobile()">Inicio</a>
+  <a href="nosotros.html" onclick="toggleMobile()">Nosotros</a>
+  <a href="servicios.html" onclick="toggleMobile()">Servicios</a>
+  <a href="resenas.html" onclick="toggleMobile()">Reseñas</a>
+  <a href="contacto.html" onclick="toggleMobile()">Contacto</a>
+  <a href="contacto.html" class="mob-cta" onclick="toggleMobile()">Consulta Gratuita →</a>
+</div>
+
+<!-- PAGE HERO MEJORADO -->
+<div class="page-hero has-particles" style="padding:160px 5% 100px;min-height:52vh;display:flex;align-items:center">
+  <canvas class="pcanvas" data-particles data-theme="dark"></canvas>
+  <div class="page-hero-bg" style="background-image:url('img/biblioteca-clasica.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-line"></div>
+  <!-- Grid decoration lines -->
+  <div style="position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:linear-gradient(rgba(201,151,42,1) 1px,transparent 1px),linear-gradient(90deg,rgba(201,151,42,1) 1px,transparent 1px);background-size:60px 60px;z-index:0"></div>
+  <div class="page-hero-content" style="position:relative;z-index:1;max-width:780px">
+    <span class="section-label reveal" style="font-size:.7rem;letter-spacing:5px">Quiénes Somos — Bufete Zárate & Asociados</span>
+    <h1 class="reveal d1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.2rem);color:var(--white);font-weight:700;line-height:1.05;margin:1rem 0 1.5rem">
+      Un bufete construido sobre<br><em>confianza</em>, integridad<br>y <em>resultados excepcionales</em>
+    </h1>
+    <p class="reveal d2" style="color:rgba(255,255,255,.6);font-size:1rem;line-height:1.85;max-width:520px;font-weight:300">
+      Más de 15 años defendiendo los derechos de familias y empresas costarricenses con dedicación, excelencia y un compromiso genuino con la justicia.
+    </p>
+    <div class="reveal d3" style="display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.6);font-size:.82rem">
+        <span style="color:var(--gold);font-size:1rem">✓</span> Abogados colegiados
+      </div>
+      <div style="display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.6);font-size:.82rem">
+        <span style="color:var(--gold);font-size:1rem">✓</span> Primera consulta gratuita
+      </div>
+      <div style="display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.6);font-size:.82rem">
+        <span style="color:var(--gold);font-size:1rem">✓</span> 1,200+ casos resueltos
+      </div>
+    </div>
+  </div>
+  <!-- Decoración numérica lateral -->
+  <div style="position:absolute;right:6%;top:50%;transform:translateY(-50%);text-align:right;opacity:.12;pointer-events:none;display:flex;flex-direction:column;gap:1rem">
+    <span style="font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;color:var(--gold);line-height:1">15</span>
+    <span style="font-size:.65rem;color:var(--gold);letter-spacing:4px;text-transform:uppercase">años</span>
+  </div>
+</div>
+
+<hr class="glow-sep">
+
+<!-- STATS RÁPIDAS — BAND TIPOGRÁFICO -->
+<section class="stat-band has-particles" style="background:var(--navy)">
+  <canvas class="pcanvas" data-particles></canvas>
+  <div class="stat-band-inner">
+    <div class="stat-band-item reveal d1">
+      <span class="stat-band-n"><span data-target="15" data-suffix="+">0+</span></span>
+      <span class="stat-band-rule"></span>
+      <span class="stat-band-l">Años de<br>experiencia</span>
+    </div>
+    <div class="stat-band-item reveal d2">
+      <span class="stat-band-n"><span data-target="1200" data-suffix="+">0+</span></span>
+      <span class="stat-band-rule"></span>
+      <span class="stat-band-l">Casos<br>resueltos</span>
+    </div>
+    <div class="stat-band-item reveal d3">
+      <span class="stat-band-n"><span data-target="98" data-suffix="%">0%</span></span>
+      <span class="stat-band-rule"></span>
+      <span class="stat-band-l">Clientes<br>satisfechos</span>
+    </div>
+    <div class="stat-band-item reveal d4">
+      <span class="stat-band-n"><span data-target="9" data-suffix="">0</span></span>
+      <span class="stat-band-rule"></span>
+      <span class="stat-band-l">Áreas de<br>práctica</span>
+    </div>
+  </div>
+</section>
+
+<hr class="glow-sep">
+
+<!-- HISTORIA — SPLIT MEJORADO -->
+<section class="section section-white has-particles">
+  <canvas class="pcanvas" data-particles data-theme="light"></canvas>
+  <div class="about-split">
+    <div class="about-img-wrap reveal-left">
+      <div class="corner corner-tl"></div>
+      <div class="about-img-box" style="position:relative;background:url('img/consulta-abogado.jpg') center/cover no-repeat;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,42,.08) 0%,rgba(13,27,42,.52) 100%)"></div>
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;display:flex;flex-direction:column;gap:.4rem;opacity:.7;z-index:1">
+          <div style="height:1px;background:var(--gold)"></div>
+          <div style="height:1px;background:var(--gold);margin-left:2rem"></div>
+          <div style="height:1px;background:var(--gold);margin-left:4rem"></div>
+        </div>
+      </div>
+      <div class="corner corner-br"></div>
+      <div class="about-badge"><div class="bn">15+</div><div class="bt">Años de experiencia</div></div>
+    </div>
+    <div class="reveal-right d2">
+      <span class="section-label">Nuestra Historia</span>
+      <h2 class="section-title dark">Desde 2009 defendiendo<br>sus derechos</h2>
+      <div class="gold-sep"></div>
+      <p style="color:var(--txtm);line-height:1.9;margin-bottom:1.2rem;font-weight:300;font-size:.95rem">
+        Bufete Zárate & Asociados nació en 2009 con una visión clara: ofrecer servicios legales de alto nivel accesibles para familias y empresas costarricenses. Desde entonces, hemos crecido hasta ser uno de los despachos de referencia en Heredia.
+      </p>
+      <p style="color:var(--txtm);line-height:1.9;margin-bottom:1.8rem;font-weight:300;font-size:.95rem">
+        Creemos que el acceso a justicia de calidad no debe ser un lujo. Ofrecemos asesoría transparente, estrategias sólidas y comunicación constante en cada etapa del proceso.
+      </p>
+      <!-- Values Grid -->
+      <div class="values-grid">
+        <div class="value-card reveal d1">
+          <div class="value-num">01</div>
+          <h4>Abogados Colegiados</h4>
+          <p>Todo el equipo inscrito ante el Colegio de Abogados de Costa Rica.</p>
+        </div>
+        <div class="value-card reveal d2">
+          <div class="value-num">02</div>
+          <h4>Estrategia Personalizada</h4>
+          <p>Cada caso es único. Diseñamos el mejor plan para su situación específica.</p>
+        </div>
+        <div class="value-card reveal d3">
+          <div class="value-num">03</div>
+          <h4>Transparencia Total</h4>
+          <p>Honorarios claros sin sorpresas. Siempre sabe cuánto y por qué.</p>
+        </div>
+        <div class="value-card reveal d4">
+          <div class="value-num">04</div>
+          <h4>Primera Consulta Gratuita</h4>
+          <p>Conózcanos sin compromiso antes de tomar cualquier decisión.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LÍNEA DE TIEMPO -->
+<section class="section section-cream has-particles">
+  <canvas class="pcanvas" data-particles data-theme="light"></canvas>
+  <div class="section-head center reveal">
+    <span class="section-label">Trayectoria</span>
+    <h2 class="section-title dark">Hitos que nos definen</h2>
+    <div class="gold-sep center"></div>
+    <p class="section-sub" style="margin:0 auto;text-align:center">Una historia construida caso a caso, año a año, con dedicación y resultados.</p>
+  </div>
+
+  <div class="timeline" style="margin-top:4rem">
+
+    <!-- 2009 -->
+    <div class="tl-item reveal d1">
+      <div class="tl-content tl-left">
+        <span class="tl-icon">🏛</span>
+        <span class="tl-year">2009</span>
+        <h3 class="tl-title">Fundación del Bufete</h3>
+        <p class="tl-desc">Lic. Miguel Zárate funda el despacho en Heredia con una misión clara: justicia accesible y de calidad para todos los costarricenses.</p>
+      </div>
+      <div class="tl-dot">09</div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 2012 -->
+    <div class="tl-item right reveal d2">
+      <div class="tl-empty"></div>
+      <div class="tl-dot">12</div>
+      <div class="tl-content tl-right">
+        <span class="tl-icon">👨‍⚖️</span>
+        <span class="tl-year">2012</span>
+        <h3 class="tl-title">Expansión del equipo</h3>
+        <p class="tl-desc">Incorporación de Licda. Andrea Zárate y los primeros asociados especializados. El bufete crece hasta 5 abogados activos.</p>
+      </div>
+    </div>
+
+    <!-- 2015 -->
+    <div class="tl-item reveal d3">
+      <div class="tl-content tl-left">
+        <span class="tl-icon">🏆</span>
+        <span class="tl-year">2015</span>
+        <h3 class="tl-title">Reconocimiento nacional</h3>
+        <p class="tl-desc">Primer reconocimiento por el Colegio de Abogados de Costa Rica por excelencia profesional y compromiso con el acceso a la justicia.</p>
+      </div>
+      <div class="tl-dot">15</div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 2018 -->
+    <div class="tl-item right reveal d1">
+      <div class="tl-empty"></div>
+      <div class="tl-dot">18</div>
+      <div class="tl-content tl-right">
+        <span class="tl-icon">📈</span>
+        <span class="tl-year">2018</span>
+        <h3 class="tl-title">500 casos resueltos</h3>
+        <p class="tl-desc">Alcanzamos el hito de 500 casos resueltos exitosamente. Ampliamos servicios con nuevas áreas de práctica: Migratorio y Administrativo.</p>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="tl-item reveal d2">
+      <div class="tl-content tl-left">
+        <span class="tl-icon">💻</span>
+        <span class="tl-year">2021</span>
+        <h3 class="tl-title">Modernización digital</h3>
+        <p class="tl-desc">Implementamos plataformas digitales para gestión de casos, consultas virtuales y expedientes electrónicos. Acceso total para el cliente.</p>
+      </div>
+      <div class="tl-dot">21</div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="tl-item right reveal d3">
+      <div class="tl-empty"></div>
+      <div class="tl-dot">24</div>
+      <div class="tl-content tl-right">
+        <span class="tl-icon">🌟</span>
+        <span class="tl-year">2024</span>
+        <h3 class="tl-title">1,200+ casos y contando</h3>
+        <p class="tl-desc">Superamos los 1,200 casos resueltos con un 98% de satisfacción. Hoy somos uno de los bufetes de referencia en la región central de Costa Rica.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FRASE CENTRAL -->
+<section class="quote-section has-particles" style="background:linear-gradient(rgba(13,27,42,.80),rgba(13,27,42,.80)),url('img/mazo-tiempo.jpg') center/cover no-repeat">
+  <canvas class="pcanvas" data-particles></canvas>
+  <div class="reveal">
+    <div class="gold-sep center" style="margin-bottom:2rem"></div>
+    <p class="big-quote">
+      "Cada caso que tomamos es una <em>responsabilidad sagrada</em>. No somos solo abogados — somos el respaldo que nuestros clientes necesitan en los momentos <em>más importantes</em> de sus vidas."
+    </p>
+    <span class="quote-author">— Lic. Miguel Zárate, Socio Director</span>
+    <div class="gold-sep center" style="margin-top:2rem;margin-bottom:0"></div>
+  </div>
+</section>
+
+<!-- PILARES — REDISEÑADOS -->
+<section class="section section-cream has-particles">
+  <canvas class="pcanvas" data-particles data-theme="light"></canvas>
+  <div class="section-head center reveal">
+    <span class="section-label">Nuestros Pilares</span>
+    <h2 class="section-title dark">Lo que nos define</h2>
+    <div class="gold-sep center"></div>
+  </div>
+  <div class="pillar-grid-v2">
+    <div class="pillar-v2 tilt-card reveal d1">
+      <div class="pillar-num">01</div>
+      <span class="pillar-icon-v2">🎯</span>
+      <h3>Misión</h3>
+      <p>Brindar servicios legales de excelencia con integridad, eficiencia y compromiso genuino hacia cada cliente que nos confía su caso. Sin excepciones.</p>
+    </div>
+    <div class="pillar-v2 tilt-card reveal d2" style="background:var(--navy);border-color:rgba(201,151,42,.2)">
+      <div class="pillar-num" style="color:rgba(201,151,42,.15)">02</div>
+      <span class="pillar-icon-v2">🔭</span>
+      <h3 style="color:var(--gold)">Visión</h3>
+      <p style="color:rgba(255,255,255,.55)">Ser el bufete de referencia en Costa Rica, reconocido por la calidad técnica de nuestro trabajo y la confianza que generamos en cada cliente.</p>
+    </div>
+    <div class="pillar-v2 tilt-card reveal d3">
+      <div class="pillar-num">03</div>
+      <span class="pillar-icon-v2">💎</span>
+      <h3>Valores</h3>
+      <p>Integridad, transparencia, excelencia profesional y compromiso absoluto con la justicia y el bienestar de nuestros clientes en todo momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO — ORBITAL INTRO -->
+<section id="teamOrbitSection" style="height:220vh;position:relative;z-index:1">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;background:#faf9f5;display:flex;align-items:center;justify-content:center">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%">
+      <div class="tm-avatar" data-idx="0">MZ<div class="tm-tip"><b>Lic. Miguel Zárate</b><span>Socio Director</span></div></div>
+      <div class="tm-avatar" data-idx="1">AZ<div class="tm-tip"><b>Licda. Andrea Zárate</b><span>Socia — Familia</span></div></div>
+      <div class="tm-avatar" data-idx="2">DR<div class="tm-tip"><b>Lic. Diego Rojas</b><span>Asociado — Penal</span></div></div>
+      <div class="tm-avatar" data-idx="3">CM<div class="tm-tip"><b>Licda. Carmen Mora</b><span>Asociada — Laboral</span></div></div>
+      <div class="tm-avatar" data-idx="4">RF<div class="tm-tip"><b>Lic. Rodrigo Fonseca</b><span>Asociado — Inmobiliario</span></div></div>
+      <div class="tm-avatar" data-idx="5">SP<div class="tm-tip"><b>Licda. Sofía Pérez</b><span>Asociada — Migratorio</span></div></div>
+      <div id="tmCenter" style="position:absolute;text-align:center;z-index:5;opacity:0;transform:scale(.88);transition:opacity .45s,transform .45s;pointer-events:none">
+        <span class="tm-center-label">Nuestro Equipo</span>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4.2rem);color:var(--navy);margin:.4rem 0 .3rem;font-weight:700;line-height:.95;letter-spacing:-.035em">6 expertos,<br><em style="color:var(--gold)">un bufete</em></h2>
+        <div class="gold-sep center" style="margin:1.1rem auto .9rem"></div>
+        <p style="color:var(--txtm);font-size:.85rem;font-weight:300;letter-spacing:.02em">Pase el cursor sobre cada inicial para conocer al profesional</p>
+        <div style="margin-top:1.5rem;opacity:.7;font-size:.72rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase">↓ Siga bajando</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM PROFILE PANEL -->
+<div id="teamProfilePanel">
+  <div class="tp-inner">
+    <button class="tp-close" id="tpCloseBtn">✕ Cerrar</button>
+    <div id="tpPhoto" class="tp-photo">
+      <div id="tpInitials" class="tp-photo-fallback"></div>
+    </div>
+    <div class="tp-content">
+      <span id="tpRole" class="tp-role-label"></span>
+      <h3 id="tpName" class="tp-name"></h3>
+      <div class="tp-sep"></div>
+      <p id="tpBio" class="tp-bio"></p>
+      <div id="tpTags" class="tp-tags"></div>
+      <div id="tpColegiado" class="tp-colegiado"></div>
+      <a href="contacto.html" class="btn-gold" style="display:inline-block;margin-top:1.75rem"><span>Consultar con este abogado →</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- EQUIPO — CARDS MEJORADAS -->
+<section class="section section-white has-particles">
+  <canvas class="pcanvas" data-particles data-theme="light"></canvas>
+  <div class="section-head center reveal">
+    <span class="section-label">Nuestro Equipo</span>
+    <h2 class="section-title dark">Los profesionales que defienden su caso</h2>
+    <div class="gold-sep center"></div>
+  </div>
+
+  <div class="team-grid-v2">
+
+    <div class="team-card-v2 tilt-card reveal d1">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">MZ</div>
+        <div class="team-overlay">
+          <p>Docente universitario con más de 18 años de ejercicio. Ha representado a más de 400 empresas y PYMES costarricenses.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Lic. Miguel Zárate</h3>
+        <span class="role-v2">Socio Director</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Especialista en Derecho Empresarial con 18+ años de experiencia y docencia universitaria.</p>
+        <div class="team-tags">
+          <span class="team-tag">Empresarial</span>
+          <span class="team-tag">Corporativo</span>
+          <span class="team-tag">Contratos</span>
+        </div>
+        <div class="team-colegiado">Colegiado activo — Carné #4821</div>
+      </div>
+    </div>
+
+    <div class="team-card-v2 tilt-card reveal d2">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">AZ</div>
+        <div class="team-overlay">
+          <p>Mediadora certificada por el CONAMAJ. Especialización en protección de niños, niñas y adolescentes ante el PANI.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Licda. Andrea Zárate</h3>
+        <span class="role-v2">Socia — Familia</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Experta en litigios familiares y mediación. Especialización en derechos de la niñez.</p>
+        <div class="team-tags">
+          <span class="team-tag">Familia</span>
+          <span class="team-tag">Mediación</span>
+          <span class="team-tag">Niñez</span>
+        </div>
+        <div class="team-colegiado">Colegiada activa — Carné #6033</div>
+      </div>
+    </div>
+
+    <div class="team-card-v2 tilt-card reveal d3">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">DR</div>
+        <div class="team-overlay">
+          <p>Defensor de oficio por 6 años antes de unirse al bufete. Experto en ciberdelitos y fraudes financieros complejos.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Lic. Diego Rojas</h3>
+        <span class="role-v2">Asociado — Penal</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Defensor penal con trayectoria sólida. Especialista en delitos económicos y ciberdelitos.</p>
+        <div class="team-tags">
+          <span class="team-tag">Penal</span>
+          <span class="team-tag">Ciberdelitos</span>
+          <span class="team-tag">Defensa</span>
+        </div>
+        <div class="team-colegiado">Colegiado activo — Carné #7192</div>
+      </div>
+    </div>
+
+    <div class="team-card-v2 tilt-card reveal d1">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">CM</div>
+        <div class="team-overlay">
+          <p>Amplia experiencia ante el MTSS y la CCSS. Ha gestionado más de 200 conciliaciones laborales exitosas.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Licda. Carmen Mora</h3>
+        <span class="role-v2">Asociada — Laboral</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Especialista en Derecho Laboral y Seguridad Social con amplia experiencia ante el MTSS.</p>
+        <div class="team-tags">
+          <span class="team-tag">Laboral</span>
+          <span class="team-tag">CCSS</span>
+          <span class="team-tag">MTSS</span>
+        </div>
+        <div class="team-colegiado">Colegiada activa — Carné #8447</div>
+      </div>
+    </div>
+
+    <div class="team-card-v2 tilt-card reveal d2">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">RF</div>
+        <div class="team-overlay">
+          <p>Ha gestionado transacciones inmobiliarias por más de ₡5.000 millones. Experto en due diligence y titulación.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Lic. Rodrigo Fonseca</h3>
+        <span class="role-v2">Asociado — Inmobiliario</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Experto en transacciones inmobiliarias y contratos de compraventa y arrendamiento.</p>
+        <div class="team-tags">
+          <span class="team-tag">Inmobiliario</span>
+          <span class="team-tag">Registro</span>
+          <span class="team-tag">Notaría</span>
+        </div>
+        <div class="team-colegiado">Colegiado activo — Carné #9214</div>
+      </div>
+    </div>
+
+    <div class="team-card-v2 tilt-card reveal d3">
+      <div class="team-photo-v2">
+        <div class="team-initials-v2">SP</div>
+        <div class="team-overlay">
+          <p>Asesora a más de 300 extranjeros por año. Habla español, inglés e italiano. Red de contactos en consulados de 12 países.</p>
+        </div>
+      </div>
+      <div class="team-bar-v2"></div>
+      <div class="team-body-v2">
+        <h3>Licda. Sofía Pérez</h3>
+        <span class="role-v2">Asociada — Migratorio</span>
+        <p style="color:var(--txtm);font-size:.84rem;line-height:1.65;font-weight:300">Especialista en residencias y naturalizaciones. Asesora a cientos de extranjeros por año.</p>
+        <div class="team-tags">
+          <span class="team-tag">Migratorio</span>
+          <span class="team-tag">Residencias</span>
+          <span class="team-tag">Naturalización</span>
+        </div>
+        <div class="team-colegiado">Colegiada activa — Carné #10581</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RECONOCIMIENTOS Y CERTIFICACIONES -->
+<section class="section section-navy has-particles">
+  <canvas class="pcanvas" data-particles></canvas>
+  <div class="section-head center reveal">
+    <span class="section-label">Reconocimientos</span>
+    <h2 class="section-title light">Avales que respaldan nuestra excelencia</h2>
+    <div class="gold-sep center"></div>
+  </div>
+  <div class="cert-list">
+    <div class="cert-list-item reveal d1">
+      <span class="cert-list-n">01</span>
+      <div class="cert-list-body">
+        <h4>Colegio de Abogados de CR</h4>
+        <p>Todo el equipo inscrito y activo. Cumplimiento pleno de la ética profesional costarricense.</p>
+      </div>
+    </div>
+    <div class="cert-list-item reveal d2">
+      <span class="cert-list-n">02</span>
+      <div class="cert-list-body">
+        <h4>Premio Excelencia Legal 2022</h4>
+        <p>Reconocimiento por gestión sobresaliente en Derecho Familiar a nivel provincial.</p>
+      </div>
+    </div>
+    <div class="cert-list-item reveal d3">
+      <span class="cert-list-n">03</span>
+      <div class="cert-list-body">
+        <h4>Afiliados al CONAMAJ</h4>
+        <p>Operadores de justicia certificados por el Centro Nacional de Mediación.</p>
+      </div>
+    </div>
+    <div class="cert-list-item reveal d4">
+      <span class="cert-list-n">04</span>
+      <div class="cert-list-body">
+        <h4>Red de Acceso a la Justicia</h4>
+        <p>Miembros activos de la Red Nacional para la Democratización del Acceso Legal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENCIA -->
+<section class="section section-cream has-particles">
+  <canvas class="pcanvas" data-particles data-theme="light"></canvas>
+  <div class="section-head center reveal">
+    <span class="section-label">Dónde Estamos</span>
+    <h2 class="section-title dark">Presencia en toda Costa Rica</h2>
+    <div class="gold-sep center"></div>
+  </div>
+  <div class="presence-list">
+    <div class="presence-list-item reveal d1">
+      <span class="pli-num">01</span>
+      <div class="pli-body">
+        <h4>Heredia Central</h4>
+        <p>Sede principal. Atención presencial de lunes a viernes, consultas sin cita los martes y jueves.</p>
+      </div>
+    </div>
+    <div class="presence-list-item reveal d2">
+      <span class="pli-num">02</span>
+      <div class="pli-body">
+        <h4>Atención Virtual</h4>
+        <p>Videollamada segura para clientes del interior del país o en el extranjero. Sin limitaciones geográficas.</p>
+      </div>
+    </div>
+    <div class="presence-list-item reveal d3">
+      <span class="pli-num">03</span>
+      <div class="pli-body">
+        <h4>Juzgados Nacionales</h4>
+        <p>Representación ante todos los tribunales: San José, Alajuela, Cartago, Heredia, Guanacaste y más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section section-navy has-particles" style="text-align:center;padding:80px 5%">
+  <canvas class="pcanvas" data-particles></canvas>
+  <div class="reveal">
+    <span class="section-label">¿Listo para comenzar?</span>
+    <h2 class="section-title light" style="max-width:520px;margin:0 auto 1.5rem">
+      Su primera consulta es completamente gratuita
+    </h2>
+    <div class="gold-sep center"></div>
+    <p style="color:rgba(255,255,255,.5);max-width:440px;margin:0 auto 2.5rem;font-size:.95rem;line-height:1.8;font-weight:300">
+      Cuéntenos su caso. Sin compromisos, sin costos ocultos. En 30 minutos le diremos qué opciones tiene.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="contacto.html" class="btn-gold"><span>Agendar Consulta Gratuita →</span></a>
+      <a href="tel:+50623560623" class="btn-ghost">📞 2356-0623</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="f-logo">⚖ Bufete Zárate & Asociados</span>
+      <p>Servicios legales profesionales con más de 15 años en Costa Rica.</p>
+      <div class="f-row">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.9 16z"/></svg>
+        2356 0623
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="resenas.html">Reseñas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos de servicio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Bufete Zárate & Asociados.</span>
+    <span>Hecho con ❤ en Costa Rica</span>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-btns">
+  <div class="float-btn wa" onclick="window.open('https://wa.me/50688888888','_blank')">
+    <span class="tip">WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+  <div class="float-btn ph" onclick="window.location='tel:+50623560623'">
+    <span class="tip">2356-0623</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#c9972a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </div>
+  <div class="float-btn ct" onclick="toggleChat()">
+    <span class="tip">Consulta IA</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+</div>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="chat-av">Z</div>
+    <div><h4><span class="online"></span>Asistente Legal</h4><p>Bufete Zárate & Asociados</p></div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="cmsg bot">¡Hola! 👋 ¿En qué área legal puedo orientarle hoy?</div>
+  </div>
+  <div class="chat-irow">
+    <input id="chatInput" type="text" placeholder="Escriba su consulta..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── EXTRAS PARA NOSOTROS ──
+
+// Animación de la línea de tiempo — aparece cada ítem desde el lado correcto
+const tlObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('visible');
+      }, 80);
+      tlObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.tl-item').forEach((item, i) => {
+  item.style.opacity = '0';
+  item.style.transform = item.classList.contains('right')
+    ? 'translateX(40px)'
+    : 'translateX(-40px)';
+  item.style.transition = 'opacity .7s ease, transform .7s ease';
+  item.style.transitionDelay = (i * 0.08) + 's';
+  tlObs.observe(item);
+});
+
+// Hacer visibles los tl-items
+const tlVisObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateX(0)';
+      tlVisObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.tl-item').forEach(el => tlVisObs.observe(el));
+
+// Animación de aparición de palabras para el big-quote
+const bigQuote = document.querySelector('.big-quote');
+if (bigQuote) {
+  const original = bigQuote.innerHTML;
+  // Solo envolver las palabras normales (no las de <em>)
+  const quoteObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const words = e.target.querySelectorAll('.wrd');
+        words.forEach((w, i) => {
+          setTimeout(() => {
+            w.style.opacity = '1';
+            w.style.transform = 'translateY(0)';
+          }, i * 40);
+        });
+        quoteObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  // Envolver palabras en spans animables
+  const newHtml = original.replace(/"([^"]+)"/g, (match) => {
+    const inner = match.slice(1, -1);
+    const wrapped = '"' + inner.split(' ').map(w => {
+      if (w.startsWith('<em>') || w.startsWith('</em>') || w.includes('<em>')) return w;
+      return `<span class="wrd" style="display:inline-block;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;">${w}</span>`;
+    }).join(' ') + '"';
+    return wrapped;
+  });
+  bigQuote.innerHTML = newHtml;
+  quoteObs.observe(bigQuote);
+}
+
+// Animación secuencial de las cert-cards
+const certCards = document.querySelectorAll('.cert-card');
+const certObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0) scale(1)';
+      certObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+certCards.forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px) scale(.97)';
+  card.style.transition = `opacity .6s ease ${i * 0.1}s, transform .6s ease ${i * 0.1}s`;
+  certObs.observe(card);
+});
+
+// Hover en value-cards con efecto de highlight del número
+document.querySelectorAll('.value-card').forEach(card => {
+  const num = card.querySelector('.value-num');
+  card.addEventListener('mouseenter', () => {
+    if (num) num.style.color = 'rgba(201,151,42,.22)';
+  });
+  card.addEventListener('mouseleave', () => {
+    if (num) num.style.color = 'rgba(201,151,42,.12)';
+  });
+});
+
+// Efecto de entrada para .team-card-v2
+const teamV2Obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      teamV2Obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.team-card-v2').forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(40px)';
+  card.style.transition = `opacity .7s ease ${(i % 3) * 0.12}s, transform .7s ease ${(i % 3) * 0.12}s`;
+  teamV2Obs.observe(card);
+});
+
+// Animación de presencia cards
+document.querySelectorAll('.presence-card').forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(24px)';
+  card.style.transition = `opacity .6s ease ${i * 0.12}s, transform .6s ease ${i * 0.12}s`;
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  obs.observe(card);
+});
+</script>
+
+<script>
+// ── TEAM ORBIT ANIMATION ──
+(function(){
+  var section = document.getElementById('teamOrbitSection');
+  var center  = document.getElementById('tmCenter');
+  var avatars = Array.from(document.querySelectorAll('.tm-avatar'));
+  if(!section || !avatars.length) return;
+  var selectedIdx = -1;
+
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    avatars.forEach(function(av,i){
+      var angle=(i*2*Math.PI/avatars.length)-Math.PI/2;
+      var r=Math.min(window.innerWidth*0.28,200);
+      av.style.transform='translate('+(r*Math.cos(angle))+'px,'+(r*Math.sin(angle))+'px)';
+      av.style.opacity='1';
+    });
+    if(center){center.style.opacity='1';center.style.transform='scale(1)';center.style.pointerEvents='auto';}
+    setupClicks();
+    return;
+  }
+
+  function update(){
+    var rect  = section.getBoundingClientRect();
+    var total = section.offsetHeight - window.innerHeight;
+    var scrolled = Math.max(0, -rect.top);
+    var raw  = Math.min(scrolled / (total * 0.72), 1);
+    var ease = 1 - Math.pow(1 - raw, 2.8);
+    var maxR = Math.min(window.innerWidth * 0.27, window.innerHeight * 0.33, 210);
+    var radius = ease * maxR;
+    avatars.forEach(function(av,i){
+      var angle = (i * 2*Math.PI / avatars.length) - Math.PI/2;
+      var x = radius * Math.cos(angle);
+      var y = radius * Math.sin(angle);
+      var scl = selectedIdx >= 0 ? (selectedIdx === i ? ' scale(1.32)' : ' scale(0.82)') : '';
+      av.style.transform = 'translate('+x+'px,'+y+'px)'+scl;
+      if(selectedIdx >= 0){
+        av.style.opacity = (selectedIdx === i) ? '1' : '0.3';
+      } else {
+        av.style.opacity = String(Math.min(0.12 + ease*0.88, 1));
+      }
+    });
+    if(center){
+      var cp = raw > 0.55 ? Math.min((raw-0.55)/0.32, 1) : 0;
+      center.style.opacity   = String(selectedIdx >= 0 ? 0 : cp);
+      center.style.transform = 'scale('+(0.88+cp*0.12)+')';
+      center.style.pointerEvents = (cp > 0.5 && selectedIdx < 0) ? 'auto' : 'none';
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(function(){ update(); ticking=false; }); ticking=true; }
+  },{passive:true});
+  update();
+
+  function setupClicks(){
+    avatars.forEach(function(av, i){
+      av.style.cursor = 'pointer';
+      av.addEventListener('click', function(){
+        if(selectedIdx === i){ selectedIdx = -1; closeTeamProfile(); }
+        else { selectedIdx = i; showTeamProfile(i); }
+        update();
+      });
+    });
+    var closeBtn = document.getElementById('tpCloseBtn');
+    if(closeBtn) closeBtn.addEventListener('click', function(){
+      selectedIdx = -1; closeTeamProfile(); update();
+    });
+  }
+  setupClicks();
+})();
+
+var _teamData = [
+  {initials:'MZ',name:'Lic. Miguel Zárate',role:'Socio Director',bio:'Especialista en Derecho Empresarial con más de 18 años de experiencia y docencia universitaria. Ha representado a más de 400 empresas y PYMES costarricenses con resultados consistentes en litigio y negociación.',tags:['Empresarial','Corporativo','Contratos'],colegiado:'Colegiado activo — Carné #4821',photo:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop'},
+  {initials:'AZ',name:'Licda. Andrea Zárate',role:'Socia — Derecho de Familia',bio:'Mediadora certificada por el CONAMAJ. Experta en litigios familiares, divorcio, pensión alimentaria y protección de niños, niñas y adolescentes ante el PANI y el Patronato.',tags:['Familia','Mediación','Niñez'],colegiado:'Colegiada activa — Carné #6033',photo:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop'},
+  {initials:'DR',name:'Lic. Diego Rojas',role:'Asociado — Derecho Penal',bio:'Defensor de oficio durante 6 años antes de unirse al bufete. Especialista en ciberdelitos, fraudes financieros y defensa en procesos penales complejos de alto perfil.',tags:['Penal','Ciberdelitos','Defensa'],colegiado:'Colegiado activo — Carné #7192',photo:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80&auto=format&fit=crop'},
+  {initials:'CM',name:'Licda. Carmen Mora',role:'Asociada — Derecho Laboral',bio:'Más de 200 conciliaciones laborales exitosas ante el MTSS y la CCSS. Especialista en despidos injustificados, riesgos del trabajo y negociación colectiva.',tags:['Laboral','CCSS','MTSS'],colegiado:'Colegiada activa — Carné #8447',photo:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80&auto=format&fit=crop'},
+  {initials:'RF',name:'Lic. Rodrigo Fonseca',role:'Asociado — Derecho Inmobiliario',bio:'Ha gestionado transacciones por más de ₡5.000 millones. Experto en due diligence, titulación de propiedades, fideicomisos y contratos de arrendamiento comercial.',tags:['Inmobiliario','Registro','Notaría'],colegiado:'Colegiado activo — Carné #9214',photo:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80&auto=format&fit=crop'},
+  {initials:'SP',name:'Licda. Sofía Pérez',role:'Asociada — Derecho Migratorio',bio:'Asesora a más de 300 extranjeros por año en residencias, naturalizaciones y permisos de trabajo. Habla español, inglés e italiano. Red activa en consulados de 12 países.',tags:['Migratorio','Residencias','Naturalización'],colegiado:'Colegiada activa — Carné #10581',photo:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80&auto=format&fit=crop'}
+];
+
+function showTeamProfile(idx){
+  var panel=document.getElementById('teamProfilePanel');
+  if(!panel) return;
+  var d=_teamData[idx];
+  var photo=document.getElementById('tpPhoto');
+  if(photo){
+    photo.style.backgroundImage=d.photo?'url('+d.photo+')':'none';
+    photo.style.background=d.photo?'url('+d.photo+') center top/cover no-repeat':'linear-gradient(135deg,var(--gold),var(--gold2))';
+  }
+  document.getElementById('tpInitials').textContent=d.initials;
+  document.getElementById('tpName').textContent=d.name;
+  document.getElementById('tpRole').textContent=d.role;
+  document.getElementById('tpBio').textContent=d.bio;
+  document.getElementById('tpTags').innerHTML=d.tags.map(function(t){return '<span class="tp-tag">'+t+'</span>';}).join('');
+  document.getElementById('tpColegiado').textContent=d.colegiado;
+  panel.classList.add('tp-open');
+  setTimeout(function(){ panel.scrollIntoView({behavior:'smooth',block:'start'}); },280);
+}
+
+function closeTeamProfile(){
+  var panel=document.getElementById('teamProfilePanel');
+  if(panel) panel.classList.remove('tp-open');
+}
+
+// ══ PARTICLES ENGINE ══
+(function(){
+  function initCanvas(cv){
+    const sec = cv.parentElement;
+    const ctx = cv.getContext('2d');
+    const isDark = cv.dataset.theme === 'dark' || !cv.dataset.theme || cv.dataset.theme === 'dark';
+    const isLight = cv.dataset.theme === 'light';
+
+    // Colores según fondo
+    const dotColor   = isLight ? 'rgba(160,110,20,'  : 'rgba(201,151,42,';
+    const crossColor = isLight ? 'rgba(180,130,25,'  : 'rgba(232,184,75,';
+    const lineColor  = isLight ? 'rgba(150,105,18,'  : 'rgba(201,151,42,';
+    const dotAlpha   = isLight ? 0.10 : 0.14;
+    const lineAlpha  = isLight ? 0.035 : 0.045;
+
+    let W, H, pts = [], mouse = {x:-9999, y:-9999};
+
+    class P {
+      constructor(init){
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : H + 10;
+        this.baseVY = -(0.18 + Math.random() * 0.38);
+        this.vx = (Math.random() - .5) * 0.18;
+        this.size = 0.8 + Math.random() * 1.8;
+        this.alpha = (0.05 + Math.random() * dotAlpha);
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wSpd = 0.007 + Math.random() * 0.013;
+        this.shape = Math.random() < 0.18 ? 'cross' : 'dot';
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - .5) * 0.018;
+        this.mx = 0; this.my = 0;
+      }
+      update(){
+        this.wobble += this.wSpd;
+        this.vx += Math.sin(this.wobble) * 0.006;
+        this.angle += this.spin;
+        const dx = this.x - mouse.x, dy = this.y - mouse.y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if(d < 85 && d > 0){ const f=(1-d/85)*1.5; this.mx+=dx/d*f; this.my+=dy/d*f; }
+        this.mx *= 0.9; this.my *= 0.9;
+        this.x += this.vx + this.mx;
+        this.y += this.baseVY + this.my * 0.3;
+        if(this.x < -10) this.x = W + 10;
+        if(this.x > W + 10) this.x = -10;
+        if(this.y < -20){ this.x = Math.random()*W; this.y = H+10; this.mx=0; this.my=0; }
+      }
+      draw(){
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        if(this.shape === 'dot'){
+          ctx.beginPath(); ctx.arc(0,0,this.size,0,Math.PI*2);
+          ctx.fillStyle = dotColor + '0.9)'; ctx.fill();
+        } else {
+          const s = this.size * 1.8;
+          ctx.strokeStyle = crossColor + '0.8)'; ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(-s,0); ctx.lineTo(s,0);
+          ctx.moveTo(0,-s*0.32); ctx.lineTo(0,s*0.32);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function resize(){
+      W = cv.width = sec.offsetWidth;
+      H = cv.height = sec.offsetHeight;
+    }
+    function init(){
+      resize();
+      pts = Array.from({length: 32}, (_,i) => new P(true));
+    }
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=0; i<pts.length; i++){
+        for(let j=i+1; j<pts.length; j++){
+          const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+          const d=Math.sqrt(dx*dx+dy*dy);
+          if(d < 60){
+            ctx.save();
+            ctx.globalAlpha = (1-d/60) * lineAlpha;
+            ctx.strokeStyle = lineColor + '1)';
+            ctx.lineWidth = 0.35;
+            ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+      pts.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loop);
+    }
+
+    sec.addEventListener('mousemove', e => {
+      const r = sec.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    sec.addEventListener('mouseleave', () => { mouse.x=-9999; mouse.y=-9999; });
+    window.addEventListener('resize', resize);
+    init(); loop();
+  }
+
+  document.querySelectorAll('.pcanvas[data-particles]').forEach(initCanvas);
+})();
+</script>
+</body>
+</html>
